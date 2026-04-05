@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Monitor - Quality Leads, Delivered</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">🔍 Lead Monitor</div>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="dashboard.html" class="btn-secondary">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Quality Leads, Delivered to Your Inbox</h1>
+            <p class="subtitle">Real-time lead monitoring from Craigslist, Reddit, and more. Never miss an opportunity.</p>
+            <a href="#pricing" class="btn-primary btn-large">Start Free Trial</a>
+            <p class="trial-info">7-day free trial • No credit card required • Cancel anytime</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Why Lead Monitor?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Filtering</h3>
+                    <p>AI-powered intent classification ensures you only get relevant, high-quality leads.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-Time Updates</h3>
+                    <p>Scrapes every 3 minutes. Be the first to respond and close more deals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Lead Scoring</h3>
+                    <p>Every lead scored 0-10 based on quality signals. Focus on winners.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Multi-Channel Delivery</h3>
+                    <p>Get leads via API, Telegram, or email. Choose what works for you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚫</div>
+                    <h3>No Duplicates</h3>
+                    <p>Advanced deduplication across all sources. No wasted time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Lead Exclusivity</h3>
+                    <p>Pro and Business plans get exclusive leads not shared with others.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Simple, Transparent Pricing</h2>
+            <p class="pricing-subtitle">All plans include 7-day free trial</p>
+
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <div class="plan-header">
+                        <h3>Starter</h3>
+                        <div class="price">
+                            <span class="amount">$99</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li>✓ 25 leads per month</li>
+                        <li>✓ Email delivery</li>
+                        <li>✓ Basic support</li>
+                        <li>✓ Lead scoring</li>
+                        <li>✓ 7-day free trial</li>
+                    </ul>
+                    <button class="btn-primary" onclick="startTrial('starter')">Start Free Trial</button>
+                </div>
+
+                <!-- Pro Plan (Popular) -->
+                <div class="pricing-card popular">
+                    <div class="badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3>Pro</h3>
+                        <div class="price">
+                            <span class="amount">$299</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li>✓ 100 leads per month</li>
+                        <li>✓ API access</li>
+                        <li>✓ Telegram delivery</li>
+                        <li>✓ Priority support</li>
+                        <li>✓ Lead exclusivity</li>
+                        <li>✓ 7-day free trial</li>
+                    </ul>
+                    <button class="btn-primary" onclick="startTrial('pro')">Start Free Trial</button>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="pricing-card">
+                    <div class="plan-header">
+                        <h3>Business</h3>
+                        <div class="price">
+                            <span class="amount">$799</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li>✓ 500 leads per month</li>
+                        <li>✓ API access</li>
+                        <li>✓ Telegram delivery</li>
+                        <li>✓ Dedicated support</li>
+                        <li>✓ Lead exclusivity</li>
+                        <li>✓ Custom integrations</li>
+                        <li>✓ 7-day free trial</li>
+                    </ul>
+                    <button class="btn-primary" onclick="startTrial('business')">Start Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Sign Up</h3>
+                    <p>Choose your plan and start your free 7-day trial</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Connect</h3>
+                    <p>Get your API key and integrate with your workflow</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Receive Leads</h3>
+                    <p>Start getting quality leads delivered in real-time</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Close Deals</h3>
+                    <p>Be the first to respond and grow your business</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Join hundreds of businesses finding quality leads every day</p>
+            <a href="#pricing" class="btn-primary btn-large">Start Your Free Trial</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lead Monitor. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#pricing">Pricing</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#features">Features</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Start Your Free Trial</h2>
+            <p id="modalPlanName"></p>
+
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="you@company.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+
+                <div class="trial-details">
+                    <p>✓ 7-day free trial</p>
+                    <p>✓ No credit card required to start</p>
+                    <p>✓ Cancel anytime</p>
+                </div>
+
+                <button type="submit" class="btn-primary btn-large">Continue to Payment</button>
+            </form>
+
+            <div id="loadingState" style="display: none;">
+                <p>Creating your account...</p>
+            </div>
+
+            <div id="errorState" style="display: none; color: red;">
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

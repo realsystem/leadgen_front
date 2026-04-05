@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Lead Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">🔍 Lead Monitor</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="#" onclick="logout()" class="btn-secondary">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Screen (shown if no API key) -->
+    <section id="loginScreen" class="login-section">
+        <div class="container">
+            <div class="login-box">
+                <h2>Access Your Dashboard</h2>
+                <p>Enter your API key to view your account</p>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="apiKey">API Key</label>
+                        <input
+                            type="password"
+                            id="apiKey"
+                            required
+                            placeholder="sk_..."
+                            autocomplete="off">
+                        <small>Find your API key in the signup confirmation email</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large">Access Dashboard</button>
+                </form>
+
+                <div class="help-text">
+                    <p>Don't have an account? <a href="index.html#pricing">Start free trial</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Content (shown after login) -->
+    <section id="dashboardContent" style="display: none;">
+        <!-- Account Overview -->
+        <section class="dashboard-overview">
+            <div class="container">
+                <h1>Dashboard</h1>
+
+                <div class="stats-grid">
+                    <!-- Plan Card -->
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Current Plan</h3>
+                            <span class="status-badge" id="statusBadge">Active</span>
+                        </div>
+                        <div class="stat-value" id="planName">Pro</div>
+                        <p class="stat-label" id="planPrice">$299/month</p>
+                    </div>
+
+                    <!-- Usage Card -->
+                    <div class="stat-card">
+                        <h3>Leads Usage</h3>
+                        <div class="stat-value">
+                            <span id="leadsUsed">0</span> / <span id="leadsLimit">100</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="usageProgress"></div>
+                        </div>
+                        <p class="stat-label" id="leadsRemaining">100 leads remaining</p>
+                    </div>
+
+                    <!-- Trial Status -->
+                    <div class="stat-card" id="trialCard" style="display: none;">
+                        <h3>Free Trial</h3>
+                        <div class="stat-value" id="trialDays">7 days</div>
+                        <p class="stat-label">remaining</p>
+                    </div>
+
+                    <!-- Account Status -->
+                    <div class="stat-card">
+                        <h3>Account Status</h3>
+                        <div class="stat-value" id="accountStatus">Active</div>
+                        <p class="stat-label">Member since <span id="memberSince">Jan 2026</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="container">
+                <h2>Quick Actions</h2>
+                <div class="action-grid">
+                    <a href="leads.html" class="action-card">
+                        <div class="action-icon">📋</div>
+                        <h3>View Leads</h3>
+                        <p>Browse and filter your leads</p>
+                    </a>
+
+                    <a href="#" onclick="showApiKey()" class="action-card">
+                        <div class="action-icon">🔑</div>
+                        <h3>API Key</h3>
+                        <p>View and copy your API key</p>
+                    </a>
+
+                    <a href="#" onclick="exportLeads()" class="action-card">
+                        <div class="action-icon">⬇️</div>
+                        <h3>Export Data</h3>
+                        <p>Download your leads as CSV</p>
+                    </a>
+
+                    <a href="#" onclick="showSettings()" class="action-card">
+                        <div class="action-icon">⚙️</div>
+                        <h3>Settings</h3>
+                        <p>Manage your subscription</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Leads Preview -->
+        <section class="recent-leads">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Recent Leads</h2>
+                    <a href="leads.html" class="btn-secondary">View All</a>
+                </div>
+
+                <div id="recentLeadsList" class="leads-preview">
+                    <div class="loading">Loading leads...</div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- API Key Modal -->
+    <div id="apiKeyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeApiKeyModal()">&times;</span>
+            <h2>Your API Key</h2>
+            <p>Keep this key secure. Never share it publicly.</p>
+
+            <div class="api-key-display">
+                <code id="apiKeyDisplay"></code>
+                <button onclick="copyApiKey()" class="btn-secondary">Copy</button>
+            </div>
+
+            <div class="api-docs">
+                <h3>API Usage Example</h3>
+                <pre><code>curl https://api.yourdomain.com/leads \
+  -H "X-API-Key: YOUR_API_KEY"</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSettingsModal()">&times;</span>
+            <h2>Account Settings</h2>
+
+            <div class="settings-section">
+                <h3>Subscription</h3>
+                <p>Plan: <strong id="settingsPlan"></strong></p>
+                <p>Status: <strong id="settingsStatus"></strong></p>
+                <p>Email: <strong id="settingsEmail"></strong></p>
+            </div>
+
+            <div class="settings-section">
+                <h3>Manage Subscription</h3>
+                <button onclick="cancelSubscription()" class="btn-danger">Cancel Subscription</button>
+                <p class="help-text">You'll retain access until the end of your billing period</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
